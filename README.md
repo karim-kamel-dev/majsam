@@ -21,6 +21,14 @@ The full 3D-Gaussian-splat pipeline (splat-local's browser path) does not fit Ka
 - Monocular depth is a guess: walls smear, thin objects vanish, and the mesh is coarse (96 cells on the longest axis).
 - First open downloads ~40 MB (OpenCV 11 MB, onnxruntime 12 MB, depth model 27 MB) from public CDNs, then it is cached. A shipped app would bundle them.
 
+## What was tried on real footage (18 Dec 2026)
+
+A 21-second interior walkthrough, 12 frames, real camera poses from SfM, depth from Depth Anything V2
+Small, fused as described above. The camera solver worked (12/12 frames, 486 points). The fused result
+was a coloured smear with no walls — 103,736 points, a surface of only 2,878 triangles, and a depth axis
+stretched to 5.9x the width. **The tool does not produce a usable model on real footage.** The cause and
+the three things worth trying next are written up in `experiments/real-footage.md`.
+
 ## Credits
 
 - SfM, geometry, refinement, frame selection: splat-local (MIT), github.com/michael-L-i/splat-local.

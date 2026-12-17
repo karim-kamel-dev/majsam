@@ -11,6 +11,10 @@ const quality = {
   fine: { frames: 24, maxSize: 720, depth: 392, note: '٢٤ إطار · أبطأ وأدق' },
 };
 
+const params = new URLSearchParams(location.search);
+if (params.get('frames')) {
+  quality.balanced = { ...quality.balanced, frames: Number(params.get('frames')), maxSize: Number(params.get('size') || 640), depth: Number(params.get('depth') || 350), note: 'وضع تجربة' };
+}
 let file = null, settings = quality.balanced, fov = 70;
 let aborter = null, viewer = null, engineReady = false;
 let result = null;          // { cloud, mesh, scene, camera, frames }
@@ -267,10 +271,12 @@ $('start').onclick = run;
 
 cvReady.then(() => {
   engineReady = true;
+  $('engine').classList.remove('loading');
   $('engine').textContent = 'المحرّك جاهز';
   setTimeout(() => { $('engine').hidden = true; }, 1500);
   refreshStart();
 }).catch(() => {
+  $('engine').classList.remove('loading');
   $('engine').textContent = 'محرّك الرؤية مش راضي يحمّل — افتح الصفحة تاني أو جرّب شبكة تانية';
   $('engine').classList.add('error');
 });

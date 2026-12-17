@@ -13,7 +13,7 @@
 <script type="importmap">
 { "imports": { "ml-matrix": "./ml-matrix.mjs" } }
 </script>
-<script src="https://cdn.jsdelivr.net/npm/@techstark/opencv-js@4.12.0-release.1/dist/opencv.js"></script>
+<script async src="https://cdn.jsdelivr.net/npm/@techstark/opencv-js@4.12.0-release.1/dist/opencv.js"></script>
 </head>
 <body>
 <div id="app">
@@ -59,7 +59,7 @@
       </div>
     </details>
 
-    <p id="engine" class="hint">بنجهّز محرّك الرؤية… أول مرة بياخد وقت</p>
+    <p id="engine" class="hint loading"><span class="dot"></span>بنجهّز محرّك الرؤية… أول مرة بياخد وقت</p>
     <p class="warn" id="warn">الشغل كله على تليفونك، مفيش رفع ولا سيرفر. سيبه على الشاحن وشاشته مفتوحة.</p>
     <button id="start" class="primary" type="button" disabled>ابدأ المسح</button>
   </section>
