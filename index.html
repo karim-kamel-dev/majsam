@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0e11">
+<title>مجسّم</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f0b45f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="./style.css">
+<script type="importmap">
+{ "imports": { "ml-matrix": "./ml-matrix.mjs" } }
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@techstark/opencv-js@4.12.0-release.1/dist/opencv.js"></script>
+</head>
+<body>
+<div id="app">
+  <header class="bar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true"></span>
+      <div>
+        <h1>مجسّم</h1>
+        <p>فيديو يبقى مجسّم تلفّ حواليه</p>
+      </div>
+    </div>
+    <button id="lang" class="ghost" type="button">EN</button>
+  </header>
+
+  <section id="pick" class="screen">
+    <label class="drop" id="drop" for="video">
+      <span class="drop-icon" aria-hidden="true"></span>
+      <strong id="drop-title">اختار فيديو من التليفون</strong>
+      <small id="drop-note">٥ لـ ٣٠ ثانية · بتمشي ببطء حوالين المكان</small>
+      <input id="video" type="file" accept="video/*" hidden>
+    </label>
+    <video id="preview" playsinline muted hidden></video>
+
+    <div class="field">
+      <span class="label">الدقة</span>
+      <div class="segmented" id="quality">
+        <button type="button" data-value="fast">سريع</button>
+        <button type="button" data-value="balanced" class="on">متوازن</button>
+        <button type="button" data-value="fine">أدق</button>
+      </div>
+      <small id="quality-note" class="hint">١٦ إطار · أسرع حاجة تنفع</small>
+    </div>
+
+    <details class="field">
+      <summary>إعدادات الكاميرا</summary>
+      <div class="field">
+        <span class="label">زاوية عدسة الفيديو</span>
+        <div class="segmented" id="fov">
+          <button type="button" data-value="60">ضيقة ٦٠°</button>
+          <button type="button" data-value="70" class="on">عادية ٧٠°</button>
+          <button type="button" data-value="85">واسعة ٨٥°</button>
+        </div>
+      </div>
+    </details>
+
+    <p id="engine" class="hint">بنجهّز محرّك الرؤية… أول مرة بياخد وقت</p>
+    <p class="warn" id="warn">الشغل كله على تليفونك، مفيش رفع ولا سيرفر. سيبه على الشاحن وشاشته مفتوحة.</p>
+    <button id="start" class="primary" type="button" disabled>ابدأ المسح</button>
+  </section>
+
+  <section id="run" class="screen" hidden>
+    <div class="stages" id="stages">
+      <div data-step="0"><span>الإطارات</span></div>
+      <div data-step="1"><span>الكاميرات</span></div>
+      <div data-step="2"><span>العمق</span></div>
+      <div data-step="3"><span>الدمج</span></div>
+    </div>
+    <div class="progress"><div id="bar"></div></div>
+    <p id="status" class="status">بنجهّز…</p>
+    <p id="elapsed" class="hint"></p>
+    <div id="log" class="log" aria-live="polite"></div>
+    <button id="cancel" class="ghost wide" type="button">إلغاء</button>
+  </section>
+
+  <section id="result" class="screen" hidden>
+    <div class="stage">
+      <canvas id="scene"></canvas>
+      <div class="stage-top">
+        <div class="chips">
+          <button id="mode-surface" class="chip on" type="button">سطح</button>
+          <button id="mode-points" class="chip" type="button">نقاط</button>
+        </div>
+        <button id="reset" class="chip" type="button">من الأول</button>
+      </div>
+      <div class="stage-bottom">
+        <div id="measure-readout" class="readout" hidden></div>
+        <div class="chips">
+          <button id="measure" class="chip" type="button">قياس</button>
+          <button id="export" class="chip strong" type="button">تصدير</button>
+        </div>
+      </div>
+    </div>
+    <div id="scale-row" class="scale" hidden>
+      <label for="scale-input">المقاس الحقيقي للمسافة اللي قستها (سم)</label>
+      <div class="row">
+        <input id="scale-input" type="number" inputmode="decimal" min="1" step="1" placeholder="مثال: ١٢٠">
+        <button id="scale-apply" class="primary small" type="button">طبّق</button>
+      </div>
+    </div>
+    <p id="stats" class="hint"></p>
+    <div id="exports" class="exports" hidden>
+      <a id="dl-glb" class="primary small" download="majsam.glb">GLB — لمشروع 3D</a>
+      <a id="dl-stl" class="ghost small" download="majsam.stl">STL — للطباعة</a>
+      <a id="dl-ply" class="ghost small" download="majsam.ply">PLY — سحابة نقاط</a>
+    </div>
+    <button id="again" class="ghost wide" type="button">فيديو تاني</button>
+  </section>
+</div>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
